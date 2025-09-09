@@ -1,21 +1,28 @@
 
-import { useState } from 'react';
+import { useState } from 'react'; //Importa uma utilidade/hook (função) do react, que manipula o estado da variável
 
 function CalcularFrete() {
-  const [distancia, setDistancia] = useState('');
-  const [tipoTransporte, setTipoTransporte] = useState('bicicleta');
+  //HOOK - useState manipula o estado da variável
+  //padrão: primeira palavra minúscula e segunda inicia com maiúscula 
+  const [distancia, setDistancia] = useState(''); //distancia começa vazio
+  const [tipoTransporte, setTipoTransporte] = useState('bicicleta'); //tipoTransporte começa com 'bicicleta'
   const [valorFrete, setValorFrete] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setValorFrete(null);
+  //Criando uma função handleSubmit
+  //async aguarda o servidor e depois faz a requisição
+  const handleSubmit = async (e) => { //e = events, valor já definido no js
+    e.preventDefault(); //método do events, evita que a página se recarregue automaticamente
+    setLoading(true); //loading fica verdadeiro pois está recebendo os dados
+    setValorFrete(null); //continuam nulas por enquanto
     setError(null);
 
+    //tratamento de erros
     try {
+      //fetch pega o url, response espera (await) fetch trazer a url
       const response = await fetch('http://localhost:5001/calcularfrete', {
+        //sempre tenho que passar o method, cabeçalho e body
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -23,6 +30,7 @@ function CalcularFrete() {
         body: JSON.stringify({ distancia: parseFloat(distancia), tipoTransporte }),
       });
 
+      //se der erro, mostra mensagem de erro
       if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.error || 'Erro ao calcular o frete.');
@@ -50,7 +58,7 @@ function CalcularFrete() {
               type="number"
               id="distancia"
               value={distancia}
-              onChange={(e) => setDistancia(e.target.value)}
+              onChange={(e) => setDistancia(e.target.value)} //pega tudo do input e joga no setDistancia
               min="0"
               step="0.01"
               required
