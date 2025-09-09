@@ -14,7 +14,7 @@ app.use(express.json());
 //HABILITA O CORS PARA ACEITAR REQUISIÇÕES DA APLICAÇÃO
 app.use(cors());
 
-//TABELA DE PREÇOS (vai simular nosso BD)
+//TABELA DE PREÇOS (vai simular nosso BD), é um obj
 const precos={
     bicicleta: 0.80,
     carro: 0.95,
@@ -28,10 +28,10 @@ app.post("/calcularfrete",(req,res)=>{
 
     if(distancia === undefined || tipoTransporte === undefined)//=== compara e verifica o tipo da var
     {
-    return res.status(400).json({error:"Distância e transporte obrigatórios"}) //Console.log mais profissional, traz o erro do cliente (400 a 499)
+    return res.status(400).json({error:"Distância e transporte obrigatórios"}) //Console.log mais profissional, traz o erro  do cliente (400 a 499), o tipo de status code
     } 
 
-    const precoPorKM = precos[tipoTransporte.toLowerCase()];
+    const precoPorKM = precos[tipoTransporte.toLowerCase()]; //precoPorKM recebe o atributo tipoTransporte, do obj precos, com caracteres minúsculos
     if(precoPorKM === undefined){
         return res.status(400).json({error:"Tipo de transporte inválido"})
     }
@@ -39,7 +39,7 @@ app.post("/calcularfrete",(req,res)=>{
     //Calcular o valor total do frete
     const valorTotal = distancia * precoPorKM;
 
-    res.json({valorTotal: valorTotal.toFixed(2)}) //Fixa para 2 casas decimais
+    res.json({valorTotal: valorTotal.toFixed(2)}) //Fixa para 2 casas decimais, vai enviar uma resposta tipo json para página
 })
 
 app.listen(port,()=>{
